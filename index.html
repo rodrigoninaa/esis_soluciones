@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESIS Soluciones | Desarrollo Web Profesional</title>
+
+    <link rel="stylesheet" href="css/normalize.css">
+    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <h1 class="titulo">ESIS Soluciones <span>Desarrollo de Software</span></h1>
+</header>
+
+<div class="nav-bg">
+    <nav class="navegacion-principal contenedor">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</div>
+
+<!-- HERO / INICIO -->
+<section id="inicio" class="hero">
+    <div class="contenido-hero">
+        <h2>Impulsamos tu negocio con tecnología</h2> 
+        <p>Desarrollamos soluciones web modernas que aumentan tus ventas y posicionan tu marca en internet.</p>
+
+        <p class="ubicacion">📍 Tacna, Perú</p>
+
+        <a class="boton" href="#contacto">Solicitar Cotización</a>
+    </div>
+</section>
+
+<script>
+function toggleChat() {
+    const chat = document.getElementById("chatBox");
+    chat.style.display = (chat.style.display === "flex") ? "none" : "flex";
+}
+</script>
+
+<main class="contenedor sombra">
+
+    <!-- SERVICIOS -->
+    <h2 id="servicios">Nuestros Servicios</h2>
+
+    <div class="servicios">
+
+        <section class="servicio">
+            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6" alt="Diseño Web">
+            <h3>Diseño Web</h3>
+            <p>Diseñamos páginas web modernas, rápidas y adaptadas a todos los dispositivos.</p>
+        </section>
+
+        <section class="servicio">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" alt="Aplicaciones Web">
+            <h3>Aplicaciones Web</h3>
+            <p>Desarrollamos sistemas web personalizados que optimizan procesos y mejoran la productividad de tu empresa.</p>
+        </section>
+
+        <section class="servicio">
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da" alt="Ecommerce">
+            <h3>E-Commerce</h3>
+            <p>Creamos tiendas online seguras y fáciles de usar para que vendas tus productos 24/7 desde cualquier lugar.</p>
+        </section>
+
+    </div>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros">
+        <h2>¿Por qué elegirnos?</h2>
+
+        <div class="servicios">
+            <section class="servicio">
+                <h3>Experiencia</h3>
+                <p>Contamos con experiencia desarrollando soluciones digitales efectivas.</p>
+            </section>
+
+            <section class="servicio">
+                <h3>Tecnología Moderna</h3>
+                <p>Utilizamos herramientas actuales para garantizar calidad y rendimiento.</p>
+            </section>
+
+            <section class="servicio">
+                <h3>Soporte Continuo</h3>
+                <p>Te acompañamos incluso después de entregar el proyecto.</p>
+            </section>
+        </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section class="clientes">
+    <h2>Empresas peruanas que confían en nosotros</h2>
+
+    <div class="clientes-grid">
+
+        <div class="cliente">
+            <img src="img/bcp.png" alt="BCP">
+        </div>
+
+        <div class="cliente">
+            <img src="img/interbank.png" alt="Interbank">
+        </div>
+
+        <div class="cliente">
+            <img src="img/plazavea.png" alt="Plaza Vea">
+        </div>
+
+        <div class="cliente">
+            <img src="img/ripley.png" alt="Ripley">
+        </div>
+
+    </div>
+
+    <div class="testimonio">
+        <p>
+            “ESIS Soluciones nos ayudó a mejorar nuestra presencia digital y aumentar nuestras ventas.”
+        </p>
+        <span>- Empresa peruana</span>
+    </div>
+
+</section>
+
+</section>
+
+    <section>
+    <h2>Portafolio</h2>
+
+    <div class="servicios">
+        <div class="servicio">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+            <h3>Sitio Corporativo</h3>
+        </div>
+
+        <div class="servicio">
+            <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d">
+            <h3>Tienda Online</h3>
+        </div>
+
+        <div class="servicio">
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692">
+            <h3>Aplicación Web</h3>
+        </div>
+    </div>
+</section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <h2>Contacto</h2>
+
+        <form class="formulario">
+            <fieldset>
+                <legend>Solicita tu cotización</legend>
+
+                <div class="contenedor-campos">
+
+                    <div class="campo">
+                        <label>Nombre</label>
+                        <input class="input-text" type="text" placeholder="Tu Nombre">
+                    </div>
+
+                    <div class="campo">
+                        <label>Teléfono</label>
+                        <input class="input-text" type="tel" placeholder="Tu Teléfono">
+                    </div>
+
+                    <div class="campo">
+                        <label>Correo</label>
+                        <input class="input-text" type="email" placeholder="Tu Email">
+                    </div>
+
+                    <div class="campo">
+                        <label>Mensaje</label>
+                        <textarea class="input-text" placeholder="Cuéntanos sobre tu proyecto"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="alinear-derecha flex">
+                    <input class="boton w-sm-100" type="submit" value="Enviar Solicitud">
+                </div>
+            </fieldset>
+        </form>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 ESIS Soluciones - Todos los derechos reservados</p>
+</footer>
+
+<!-- ANIMACIONES -->
+<script>
+const elementos = document.querySelectorAll('.servicio, .contenido-hero, h2');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('mostrar');
+        }
+    });
+});
+
+elementos.forEach(el => observer.observe(el));
+</script>
+
+<div class="chat-whatsapp">
+
+    <!-- Botón flotante -->
+    <div class="btn-whatsapp" onclick="toggleChat()">
+        💬
+    </div>
+
+    <!-- Ventana de chat -->
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            ESIS Soluciones
+        </div>
+
+        <div class="chat-body">
+            <p>👋 Hola, ¿en qué podemos ayudarte?</p>
+        </div>
+
+        <a href="https://wa.me/51997469562?text=Hola,%20quiero%20información%20sobre%20sus%20servicios"
+           target="_blank"
+           class="chat-btn">
+           Escribir por WhatsApp
+        </a>
+    </div>
+
+</div>
+
+</body>
+
+
+</html>
