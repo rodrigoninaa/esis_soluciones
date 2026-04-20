@@ -3,185 +3,180 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ESIS Soluciones | Desarrollo Web Profesional</title>
+    <title>ESIS Cloud | Plataforma SaaS</title>
 
     <link rel="stylesheet" href="css/normalize.css">
     <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
     <link href="css/styles.css" rel="stylesheet">
+
+    <style>
+    /* HERO ANIMADO */
+    .hero {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+        background: #0f172a;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #bgCanvas {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+    }
+
+    .contenido-hero {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 600px;
+    }
+
+    .contenido-hero h2 {
+        font-size: 2.5rem;
+    }
+    </style>
 </head>
+
 <body>
 
 <header>
-    <h1 class="titulo">ESIS Soluciones <span>Desarrollo de Software</span></h1>
+    <h1 class="titulo">ESIS Cloud <span>SaaS en la Nube</span></h1>
 </header>
 
 <div class="nav-bg">
     <nav class="navegacion-principal contenedor">
         <a href="#inicio">Inicio</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#nosotros">Nosotros</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#planes">Planes</a>
+        <a href="#beneficios">Beneficios</a>
         <a href="#contacto">Contacto</a>
     </nav>
 </div>
 
-<!-- HERO / INICIO -->
+<!-- HERO ANIMADO -->
 <section id="inicio" class="hero">
+
+    <canvas id="bgCanvas"></canvas>
+
     <div class="contenido-hero">
-        <h2>Impulsamos tu negocio con tecnología</h2> 
-        <p>Desarrollamos soluciones web modernas que aumentan tus ventas y posicionan tu marca en internet.</p>
+        <h2>Gestiona tu negocio desde la nube</h2>
+        <p>Accede a nuestro sistema SaaS en cualquier momento y desde cualquier dispositivo.</p>
+        <p>🚀 Prueba gratis por 7 días</p>
 
-        <p class="ubicacion">📍 Tacna, Perú</p>
-
-        <a class="boton" href="#contacto">Solicitar Cotización</a>
+        <a class="boton" href="#" onclick="irDemo()">Probar demo</a>
     </div>
-</section>
 
-<script>
-function toggleChat() {
-    const chat = document.getElementById("chatBox");
-    chat.style.display = (chat.style.display === "flex") ? "none" : "flex";
-}
-</script>
+</section>
 
 <main class="contenedor sombra">
 
-    <!-- SERVICIOS -->
-    <h2 id="servicios">Nuestros Servicios</h2>
+    <!-- FUNCIONES -->
+    <h2 id="funciones">Funciones del Sistema</h2>
 
     <div class="servicios">
-
         <section class="servicio">
-            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6" alt="Diseño Web">
-            <h3>Diseño Web</h3>
-            <p>Diseñamos páginas web modernas, rápidas y adaptadas a todos los dispositivos.</p>
+            <h3>Acceso en la nube</h3>
+            <p>Utiliza el sistema desde cualquier lugar sin necesidad de instalar programas.</p>
         </section>
 
         <section class="servicio">
-            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" alt="Aplicaciones Web">
-            <h3>Aplicaciones Web</h3>
-            <p>Desarrollamos sistemas web personalizados que optimizan procesos y mejoran la productividad de tu empresa.</p>
+            <h3>Reportes en tiempo real</h3>
+            <p>Obtén información actualizada para tomar mejores decisiones.</p>
         </section>
 
         <section class="servicio">
-            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da" alt="Ecommerce">
-            <h3>E-Commerce</h3>
-            <p>Creamos tiendas online seguras y fáciles de usar para que vendas tus productos 24/7 desde cualquier lugar.</p>
+            <h3>Seguridad de datos</h3>
+            <p>Tus datos están protegidos con tecnología moderna y respaldos automáticos.</p>
         </section>
-
     </div>
 
-    <!-- NOSOTROS -->
-    <section id="nosotros">
-        <h2>¿Por qué elegirnos?</h2>
+    <!-- PLANES -->
+    <section id="planes">
+        <h2>Planes SaaS</h2>
+
+        <div class="servicios">
+
+            <div class="servicio">
+                <h3>Básico</h3>
+                <p><strong>S/ 29 / mes</strong></p>
+                <p>✔ 1 usuario</p>
+                <p>✔ Acceso al sistema</p>
+                <p>✔ Soporte básico</p>
+                <button class="boton" onclick="demo('Básico')">Probar Gratis</button>
+            </div>
+
+            <div class="servicio">
+                <h3>Profesional</h3>
+                <p><strong>S/ 59 / mes</strong></p>
+                <p>✔ 5 usuarios</p>
+                <p>✔ Reportes avanzados</p>
+                <p>✔ Soporte prioritario</p>
+                <button class="boton" onclick="demo('Profesional')">Probar Gratis</button>
+            </div>
+
+            <div class="servicio">
+                <h3>Empresarial</h3>
+                <p><strong>S/ 99 / mes</strong></p>
+                <p>✔ Usuarios ilimitados</p>
+                <p>✔ Acceso completo</p>
+                <p>✔ Soporte 24/7</p>
+                <button class="boton" onclick="demo('Empresarial')">Probar Gratis</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section id="beneficios">
+        <h2>¿Por qué elegir nuestro SaaS?</h2>
 
         <div class="servicios">
             <section class="servicio">
-                <h3>Experiencia</h3>
-                <p>Contamos con experiencia desarrollando soluciones digitales efectivas.</p>
+                <h3>Ahorro de costos</h3>
+                <p>No necesitas infraestructura ni mantenimiento.</p>
             </section>
 
             <section class="servicio">
-                <h3>Tecnología Moderna</h3>
-                <p>Utilizamos herramientas actuales para garantizar calidad y rendimiento.</p>
+                <h3>Acceso desde cualquier lugar</h3>
+                <p>Solo necesitas internet para usar el sistema.</p>
             </section>
 
             <section class="servicio">
-                <h3>Soporte Continuo</h3>
-                <p>Te acompañamos incluso después de entregar el proyecto.</p>
+                <h3>Actualizaciones automáticas</h3>
+                <p>Siempre tendrás la última versión sin hacer nada.</p>
             </section>
         </div>
     </section>
 
-    <!-- CLIENTES -->
-    <section class="clientes">
-    <h2>Empresas peruanas que confían en nosotros</h2>
-
-    <div class="clientes-grid">
-
-        <div class="cliente">
-            <img src="img/bcp.png" alt="BCP">
-        </div>
-
-        <div class="cliente">
-            <img src="img/interbank.png" alt="Interbank">
-        </div>
-
-        <div class="cliente">
-            <img src="img/plazavea.png" alt="Plaza Vea">
-        </div>
-
-        <div class="cliente">
-            <img src="img/ripley.png" alt="Ripley">
-        </div>
-
-    </div>
-
-    <div class="testimonio">
-        <p>
-            “ESIS Soluciones nos ayudó a mejorar nuestra presencia digital y aumentar nuestras ventas.”
-        </p>
-        <span>- Empresa peruana</span>
-    </div>
-
-</section>
-
-</section>
-
-    <section>
-    <h2>Portafolio</h2>
-
-    <div class="servicios">
-        <div class="servicio">
-            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
-            <h3>Sitio Corporativo</h3>
-        </div>
-
-        <div class="servicio">
-            <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d">
-            <h3>Tienda Online</h3>
-        </div>
-
-        <div class="servicio">
-            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692">
-            <h3>Aplicación Web</h3>
-        </div>
-    </div>
-</section>
-
     <!-- CONTACTO -->
     <section id="contacto">
-        <h2>Contacto</h2>
+        <h2>Empieza hoy</h2>
 
         <form class="formulario">
             <fieldset>
-                <legend>Solicita tu cotización</legend>
+                <legend>Regístrate para una prueba gratis</legend>
 
-                <div class="contenedor-campos">
-
-                    <div class="campo">
-                        <label>Nombre</label>
-                        <input class="input-text" type="text" placeholder="Tu Nombre">
-                    </div>
-
-                    <div class="campo">
-                        <label>Teléfono</label>
-                        <input class="input-text" type="tel" placeholder="Tu Teléfono">
-                    </div>
-
-                    <div class="campo">
-                        <label>Correo</label>
-                        <input class="input-text" type="email" placeholder="Tu Email">
-                    </div>
-
-                    <div class="campo">
-                        <label>Mensaje</label>
-                        <textarea class="input-text" placeholder="Cuéntanos sobre tu proyecto"></textarea>
-                    </div>
-
+                <div class="campo">
+                    <label>Nombre</label>
+                    <input class="input-text" type="text">
                 </div>
 
-                <div class="alinear-derecha flex">
-                    <input class="boton w-sm-100" type="submit" value="Enviar Solicitud">
+                <div class="campo">
+                    <label>Correo</label>
+                    <input class="input-text" type="email">
+                </div>
+
+                <div class="campo">
+                    <label>Empresa</label>
+                    <input class="input-text" type="text">
+                </div>
+
+                <div class="alinear-derecha">
+                    <input class="boton" type="submit" value="Crear cuenta">
                 </div>
             </fieldset>
         </form>
@@ -190,10 +185,10 @@ function toggleChat() {
 </main>
 
 <footer class="footer">
-    <p>© 2026 ESIS Soluciones - Todos los derechos reservados</p>
+    <p>© 2026 ESIS Cloud - Plataforma SaaS</p>
 </footer>
 
-<!-- ANIMACIONES -->
+<!-- ANIMACIONES SCROLL -->
 <script>
 const elementos = document.querySelectorAll('.servicio, .contenido-hero, h2');
 
@@ -208,33 +203,80 @@ const observer = new IntersectionObserver((entries) => {
 elementos.forEach(el => observer.observe(el));
 </script>
 
-<div class="chat-whatsapp">
+<!-- DEMO -->
+<script>
+function demo(plan){
+    localStorage.setItem("planDemo", plan);
+    window.location.href = "login.html";
+}
 
-    <!-- Botón flotante -->
-    <div class="btn-whatsapp" onclick="toggleChat()">
-        💬
-    </div>
+function irDemo(){
+    localStorage.setItem("planDemo", "Demo General");
+    window.location.href = "login.html";
+}
+</script>
 
-    <!-- Ventana de chat -->
-    <div class="chat-box" id="chatBox">
-        <div class="chat-header">
-            ESIS Soluciones
-        </div>
+<!-- ANIMACIÓN RED NEURONAL -->
+<script>
+const canvas = document.getElementById("bgCanvas");
+const ctx = canvas.getContext("2d");
 
-        <div class="chat-body">
-            <p>👋 Hola, ¿en qué podemos ayudarte?</p>
-        </div>
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
 
-        <a href="https://wa.me/51997469562?text=Hola,%20quiero%20información%20sobre%20sus%20servicios"
-           target="_blank"
-           class="chat-btn">
-           Escribir por WhatsApp
-        </a>
-    </div>
+let particles = [];
 
-</div>
+for(let i=0;i<80;i++){
+    particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        vx:(Math.random()-0.5),
+        vy:(Math.random()-0.5)
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+        p.x+=p.vx;
+        p.y+=p.vy;
+
+        if(p.x<0||p.x>canvas.width) p.vx*=-1;
+        if(p.y<0||p.y>canvas.height) p.vy*=-1;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,2,0,Math.PI*2);
+        ctx.fillStyle="white";
+        ctx.fill();
+    });
+
+    for(let i=0;i<particles.length;i++){
+        for(let j=i+1;j<particles.length;j++){
+            let dx=particles[i].x-particles[j].x;
+            let dy=particles[i].y-particles[j].y;
+            let dist=Math.sqrt(dx*dx+dy*dy);
+
+            if(dist<120){
+                ctx.strokeStyle="rgba(255,255,255,0.1)";
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x,particles[i].y);
+                ctx.lineTo(particles[j].x,particles[j].y);
+                ctx.stroke();
+            }
+        }
+    }
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+
+window.addEventListener("resize",()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
 
 </body>
-
-
 </html>

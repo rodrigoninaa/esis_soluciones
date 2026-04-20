@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Checkout | ESIS Cloud</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Krub', sans-serif;
+    background:#f1f5f9;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.checkout{
+    background:white;
+    padding:2rem;
+    border-radius:12px;
+    width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    margin:5px 0;
+}
+
+.total{
+    font-weight:bold;
+    margin-top:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="checkout">
+    <h2>Resumen de Pago</h2>
+
+    <div id="resumen"></div>
+
+    <p class="total">Total: S/ <span id="total"></span></p>
+
+    <h3>Datos de pago</h3>
+
+    <input type="text" placeholder="Nombre en tarjeta">
+    <input type="text" placeholder="Número de tarjeta">
+    <input type="text" placeholder="MM/AA">
+    <input type="text" placeholder="CVV">
+
+    <button onclick="pagar()">Pagar</button>
+</div>
+
+<script>
+// verificar login
+if(!localStorage.getItem("usuario")){
+    window.location.href="login.html";
+}
+
+// cargar carrito
+const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+const total = localStorage.getItem("total") || 0;
+
+const cont = document.getElementById("resumen");
+
+carrito.forEach(item=>{
+    cont.innerHTML += `
+        <div class="item">
+            <span>${item.nombre}</span>
+            <span>S/ ${item.total}</span>
+        </div>
+    `;
+});
+
+document.getElementById("total").innerText = total;
+
+// pagar
+function pagar(){
+    alert("Pago exitoso 🎉");
+
+    // limpiar carrito
+    localStorage.removeItem("carrito");
+    localStorage.removeItem("total");
+
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

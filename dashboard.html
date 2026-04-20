@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard | ESIS Cloud</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:'Krub', sans-serif;
+    display:flex;
+    background:#f1f5f9;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#0f172a;
+    color:white;
+}
+body.dark .card,
+body.dark .topbar,
+body.dark table{
+    background:#1e293b;
+    color:white;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:220px;
+    background:#1e293b;
+    color:white;
+    height:100vh;
+    padding:20px;
+}
+.sidebar a{
+    display:block;
+    color:white;
+    margin:10px 0;
+    padding:10px;
+    text-decoration:none;
+    border-radius:6px;
+}
+.sidebar a:hover{
+    background:#2563eb;
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    padding:20px;
+}
+
+/* TOPBAR */
+.topbar{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* BLOQUEADO */
+.bloqueado{
+    opacity:0.4;
+    pointer-events:none;
+}
+
+/* BANNER DEMO */
+.demo-banner{
+    background:#f59e0b;
+    color:black;
+    padding:10px;
+    text-align:center;
+    font-weight:bold;
+}
+
+/* BOTÓN UPGRADE */
+.upgrade{
+    background:#22c55e;
+    color:white;
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* TABLA */
+table{
+    width:100%;
+    margin-top:20px;
+    background:white;
+    border-collapse:collapse;
+}
+th,td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+th{
+    background:#2563eb;
+    color:white;
+}
+
+/* NOTIFICACIONES */
+#notificaciones{
+    position:fixed;
+    top:20px;
+    right:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>ESIS Cloud</h2>
+    <a href="#">Dashboard</a>
+    <a href="#" id="linkReportes">Reportes</a>
+    <a href="#" onclick="logout()">Cerrar sesión</a>
+</div>
+
+<div class="main">
+
+<div id="demoBanner"></div>
+
+<div class="topbar">
+    <div>
+        <h2>Panel</h2>
+        <p id="planActivo"></p>
+        <p id="contadorDemo"></p>
+    </div>
+    <button onclick="toggleDarkMode()">🌙</button>
+</div>
+
+<div class="cards">
+    <div class="card">
+        <h3>Usuarios</h3>
+        <p id="usuariosCount">0</p>
+    </div>
+    <div class="card">
+        <h3>Ventas</h3>
+        <p id="ventasCount">0</p>
+    </div>
+    <div class="card">
+        <h3>Suscripciones</h3>
+        <p id="suscripcionesCount">0</p>
+    </div>
+</div>
+
+<div class="cards" style="margin-top:20px;">
+    <div class="card">
+        <h3>Ventas</h3>
+        <canvas id="ventasChart"></canvas>
+    </div>
+    <div class="card">
+        <h3>Usuarios</h3>
+        <canvas id="usuariosChart"></canvas>
+    </div>
+</div>
+
+<button class="upgrade" onclick="irPago()">Actualizar a Plan Premium</button>
+
+<table>
+<thead>
+<tr><th>Usuario</th><th>Plan</th><th>Estado</th></tr>
+</thead>
+<tbody id="tablaUsuarios"></tbody>
+</table>
+
+</div>
+
+<div id="notificaciones"></div>
+
+<script>
+
+/* SESIÓN */
+if(!localStorage.getItem("usuario")){
+    window.location.href="login.html";
+}
+
+/* LOGOUT */
+function logout(){
+    localStorage.clear();
+    window.location.href="index.html";
+}
+
+/* DARK MODE */
+function toggleDarkMode(){
+    document.body.classList.toggle("dark");
+}
+
+/* DATOS */
+let usuarios=JSON.parse(localStorage.getItem("usuarios"))||[];
+let carrito=JSON.parse(localStorage.getItem("carrito"))||[];
+let demo=localStorage.getItem("planDemo");
+
+/* PLAN */
+if(demo){
+    document.getElementById("planActivo").innerText="Modo Demo: "+demo;
+}else if(carrito.length>0){
+    document.getElementById("planActivo").innerText="Plan: "+carrito[0].nombre;
+}
+
+/* CONTADORES */
+function animar(id,val){
+    let a=0;
+    let inc=Math.ceil(val/50);
+    let i=setInterval(()=>{
+        a+=inc;
+        if(a>=val){a=val;clearInterval(i);}
+        document.getElementById(id).innerText=a;
+    },30);
+}
+
+animar("usuariosCount",usuarios.length);
+animar("ventasCount",3500);
+animar("suscripcionesCount",45);
+
+/* TABLA */
+usuarios.forEach(u=>{
+    document.getElementById("tablaUsuarios").innerHTML+=
+    `<tr><td>${u}</td><td>Pro</td><td>Activo</td></tr>`;
+});
+
+/* GRÁFICOS */
+function r(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+
+let v=[500,800,1200,900,1500];
+let u=[20,15,10];
+
+const ventasChart=new Chart(document.getElementById('ventasChart'),{
+    type:'line',
+    data:{labels:['Ene','Feb','Mar','Abr','May'],datasets:[{data:v}]}
+});
+
+const usuariosChart=new Chart(document.getElementById('usuariosChart'),{
+    type:'bar',
+    data:{labels:['Básico','Pro','Empresarial'],datasets:[{data:u}]}
+});
+
+setInterval(()=>{
+    v=v.map(()=>r(400,2000));
+    u=u.map(()=>r(5,50));
+    ventasChart.data.datasets[0].data=v;
+    usuariosChart.data.datasets[0].data=u;
+    ventasChart.update();
+    usuariosChart.update();
+},3000);
+
+/* NOTIFICACIONES */
+const nombres=["Juan","María","Carlos"];
+setInterval(()=>{
+    let d=document.createElement("div");
+    d.innerText=nombres[Math.floor(Math.random()*nombres.length)]+" se registró";
+    d.style.background="#2563eb";
+    d.style.color="white";
+    d.style.padding="10px";
+    d.style.marginTop="10px";
+    document.getElementById("notificaciones").appendChild(d);
+    setTimeout(()=>d.remove(),3000);
+},5000);
+
+/* ===== DEMO PROFESIONAL ===== */
+if(demo){
+
+    // banner
+    document.getElementById("demoBanner").innerHTML =
+        "⚠️ Estás en modo DEMO - algunas funciones están bloqueadas";
+
+    document.getElementById("demoBanner").className="demo-banner";
+
+    // bloquear reportes
+    document.getElementById("linkReportes").classList.add("bloqueado");
+
+    // tiempo demo (1 minuto)
+    let tiempo = 60;
+    const contador = document.getElementById("contadorDemo");
+
+    const intervalo = setInterval(()=>{
+        tiempo--;
+        contador.innerText = "Demo termina en: " + tiempo + "s";
+
+        if(tiempo <= 0){
+            clearInterval(intervalo);
+            alert("Tu demo ha terminado");
+            localStorage.removeItem("planDemo");
+            window.location.href="index.html";
+        }
+    },1000);
+}
+
+/* UPGRADE */
+function irPago(){
+    window.location.href="checkout.html";
+}
+
+</script>
+
+</body>
+</html>
