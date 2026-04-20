@@ -255,3 +255,28 @@ header {
 html {
     scroll-behavior: smooth;
 }
+
+.servicio ul {
+    text-align: left;
+    margin-top: 10px;
+    padding-left: 20px;
+    font-size: 14px;
+}
+
+.servicio ul li {
+    margin-bottom: 5px;
+}
+
+.servicio img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    transition: 0.3s;
+}
+
+/* efecto hover */
+.servicio:hover img {
+    transform: scale(1.05);
+}
